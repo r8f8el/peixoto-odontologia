@@ -28,11 +28,6 @@ const staticTreatments = [
     title: "Endodontia Avançada",
     description: "Tratamentos e Retratamentos de canal com tecnologia de ponta e cirurgia parendodôntica preservando a saúde e estrutura dentária.",
     icon_name: "ShieldCheck"
-  },
-  {
-    title: "Estomatologia",
-    description: "Diagnóstico e tratamento de doenças bucais por doutores especialistas e professores universitários.",
-    icon_name: "Award"
   }
 ];
 
@@ -89,7 +84,7 @@ const Treatments = () => {
           </motion.a>
         </div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="flex flex-wrap justify-center gap-8">
           {treatments.map((t, idx) => {
             const IconComp = LucideIcons[t.icon_name] || LucideIcons.Sparkles;
             return (
@@ -102,7 +97,7 @@ const Treatments = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ delay: idx * 0.1 }}
                 whileHover={{ y: -10 }}
-                className="glass-card p-10 space-y-6 group cursor-pointer hover:border-secondary/30 transition-all duration-500 block"
+                className="glass-card p-10 space-y-6 group cursor-pointer hover:border-secondary/30 transition-all duration-500 block w-full md:w-[calc(50%-1rem)] lg:w-[calc(33.333%-1.35rem)]"
               >
                 <div className="w-16 h-16 bg-accent rounded-2xl flex items-center justify-center text-primary group-hover:bg-secondary group-hover:text-white transition-all duration-700 shadow-sm group-hover:shadow-secondary/50">
                   <IconComp size={32} />

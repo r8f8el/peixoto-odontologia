@@ -4,6 +4,7 @@ import { motion } from 'framer-motion';
 const Navbar = () => {
   return (
     <motion.nav 
+      aria-label="Navegação principal"
       initial={{ y: -100 }}
       animate={{ y: 0 }}
       transition={{ type: 'spring', stiffness: 100, damping: 20 }}

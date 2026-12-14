@@ -10,7 +10,7 @@ export const professionals = [
   {
     id: 2,
     name: "Dra. Natasha Angeles Melo",
-    registration: "CRO/GO 17.352",
+    registration: "CRO-GO 1170",
     specialty: "Especialista em Ortodontia e Habilitada em Alinhadores Invisíveis",
     status: "Ativo",
     image: "/assets/natasha.jpg"
@@ -19,7 +19,7 @@ export const professionals = [
     id: 3,
     name: "Dra. Ingrid Gontijo",
     registration: "CRO/GO 18.959",
-    specialty: "Especialista em Odontopediatria, Habilitada em Sedação com Óxido Nitroso e Professora Universitária",
+    specialty: "Especialista e Mestranda em Odontopediatria, Habilitada em Sedação com Óxido Nitroso e Professora Universitária",
     status: "Ativo",
     image: "/assets/ingrid.jpg"
   },
@@ -30,14 +30,6 @@ export const professionals = [
     specialty: "Especialista em Endodontia, Mestre em Odontologia e Professor Universitário",
     status: "Ativo",
     image: "/assets/Luan.JPG"
-  },
-  {
-    id: 5,
-    name: "Dra. Sara Lia",
-    registration: "CRO/GO 14.346",
-    specialty: "Atendimentos em Estomatologia, Doutora em Clínica Odontológica e Professora Universitária",
-    status: "Ativo",
-    image: "/assets/sara.jpg"
   }
 ];
 

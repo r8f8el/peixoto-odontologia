@@ -159,7 +159,7 @@ const Reviews = () => {
   }, [index]);
 
   return (
-    <section className="py-32 px-6 bg-soft-blue relative overflow-hidden">
+    <section id="avaliacoes" className="py-32 px-6 bg-soft-blue relative overflow-hidden">
       {/* Decorative background elements */}
       <div className="absolute top-0 right-0 w-96 h-96 bg-secondary/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2" />
       <div className="absolute bottom-0 left-0 w-96 h-96 bg-primary/5 rounded-full blur-3xl translate-y-1/2 -translate-x-1/2" />
@@ -177,15 +177,19 @@ const Reviews = () => {
           
           <div className="flex items-center justify-center gap-4">
             <button 
+              type="button"
               onClick={prev}
               className="w-14 h-14 rounded-2xl border border-primary/10 flex items-center justify-center hover:bg-primary hover:text-white transition-all group"
               title="Anterior"
+              aria-label="Avaliação anterior"
             >
               <ChevronLeft size={24} />
             </button>
             <button 
+              type="button"
               onClick={next}
               className="px-6 h-14 rounded-2xl bg-primary text-white flex items-center justify-center gap-2 hover:bg-secondary transition-all group"
+              aria-label="Próxima avaliação"
             >
               <span className="text-sm font-bold uppercase tracking-widest hidden md:block">Próxima</span>
               <ChevronRight size={24} />
@@ -211,9 +215,12 @@ const Reviews = () => {
 
         {/* Progress dots - Limited to show fewer if many reviews */}
         <div className="flex justify-center gap-3 overflow-x-auto py-4">
-          {reviews.map((_, i) => (
+          {reviews.map((item, i) => (
             <button 
               key={i}
+              type="button"
+              aria-label={`Ver avaliação de ${item.name}`}
+              aria-current={index === i ? 'true' : undefined}
               onClick={() => {
                 setDirection(i > index ? 1 : -1);
                 setIndex(i);
@@ -225,14 +232,14 @@ const Reviews = () => {
 
         <div className="text-center pt-8">
           <a 
-            href="https://www.google.com/search?q=peixoto+odontologia+caldas+novas#lrd=0x94065f49e45f06e5:0x8fd62ca933ae3ca,1" 
+            href="https://share.google/lKc3VEvgtwUknYvgd" 
             target="_blank" 
             rel="noopener noreferrer"
             className="inline-flex items-center gap-3 bg-white border border-slate-200 px-8 py-4 rounded-2xl shadow-sm hover:shadow-md transition-all group"
           >
             <img src="https://www.google.com/favicon.ico" alt="Google" className="w-5 h-5" />
             <span className="text-primary font-bold text-sm uppercase tracking-widest group-hover:text-secondary transition-colors">
-              Ver todas as avaliações no Google
+              5,0 ★ (54 avaliações) — Ver no Google
             </span>
           </a>
         </div>

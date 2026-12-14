@@ -79,10 +79,16 @@ const Team = () => {
                     {p.name?.replace(/^(Dr\.|Dra\.)\s*/, '').split(' ').map(n => n[0]).slice(0, 2).join('')}
                   </span>
                 </div>
-                <div 
-                   className="absolute inset-0 bg-center bg-cover transition-transform duration-1000 group-hover:scale-110 grayscale-0 md:grayscale md:group-hover:grayscale-0 contrast-110" 
-                   style={{ backgroundImage: `url(${p.image_url})` }}
-                />
+                {p.image_url && (
+                  <img
+                    src={p.image_url}
+                    alt={`${p.name} — ${p.specialty}`}
+                    loading="lazy"
+                    decoding="async"
+                    onError={(e) => { e.currentTarget.style.display = 'none'; }}
+                    className="absolute inset-0 w-full h-full object-cover object-top transition-transform duration-1000 group-hover:scale-110"
+                  />
+                )}
                 
                 {/* Desktop Layer Only (Hover) */}
                 <div className="absolute inset-x-0 bottom-0 top-1/2 bg-gradient-to-t from-primary/95 via-primary/60 to-transparent flex flex-col justify-end p-8 text-white opacity-0 group-hover:opacity-100 transition-all duration-500 hidden md:flex">

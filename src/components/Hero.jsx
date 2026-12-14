@@ -74,7 +74,7 @@ const Hero = () => {
   };
 
   return (
-    <section id="a-clínica" className="relative min-h-[90vh] flex items-center justify-center pt-32 pb-20 px-6 font-body overflow-hidden">
+    <section id="a-clinica" className="relative min-h-[90vh] flex items-center justify-center pt-32 pb-20 px-6 font-body overflow-hidden">
       <div className="max-w-7xl mx-auto w-full grid md:grid-cols-2 gap-16 items-center">
         {/* Hero Text */}
         <motion.div 
@@ -131,9 +131,14 @@ const Hero = () => {
                 animate={{ opacity: 1, filter: 'blur(0px)', scale: 1 }}
                 exit={{ opacity: 0, filter: 'blur(10px)', scale: 0.95 }}
                 transition={{ duration: 1.2, ease: "easeInOut" }}
-                className="w-full h-full bg-cover bg-center overflow-hidden relative"
-                style={{ backgroundImage: `url(${activeImages[imgIndex]})` }}
+                className="w-full h-full overflow-hidden relative"
               >
+                <img
+                  src={activeImages[imgIndex]}
+                  alt="Estrutura moderna da clínica Peixoto Odontologia em Caldas Novas - GO"
+                  fetchPriority={imgIndex === 0 ? 'high' : 'auto'}
+                  className="w-full h-full object-cover object-center"
+                />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent pointer-events-none" />
               </motion.div>
             </AnimatePresence>

@@ -1,5 +1,5 @@
-import React, { useEffect, useState } from 'react';
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import React, { useEffect } from 'react';
+import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
 import Home from './pages/Home';
 import AdminDashboard from './pages/Admin/Dashboard';
 import AdminLogin from './pages/Admin/Login';
@@ -33,10 +33,32 @@ const ThemeSync = () => {
   return null;
 };
 
+const SeoSync = () => {
+  const { pathname } = useLocation();
+
+  useEffect(() => {
+    const isAdmin = pathname.startsWith('/admin');
+    document.title = isAdmin
+      ? 'Painel Administrativo | Peixoto Odontologia'
+      : 'Peixoto Odontologia | Clínica Odontológica em Caldas Novas - GO';
+
+    let robotsMeta = document.querySelector('meta[name="robots"]');
+    if (!robotsMeta) {
+      robotsMeta = document.createElement('meta');
+      robotsMeta.setAttribute('name', 'robots');
+      document.head.appendChild(robotsMeta);
+    }
+    robotsMeta.setAttribute('content', isAdmin ? 'noindex, nofollow' : 'index, follow');
+  }, [pathname]);
+
+  return null;
+};
+
 function App() {
   return (
     <Router>
       <ThemeSync />
+      <SeoSync />
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/admin/login" element={<AdminLogin />} />
